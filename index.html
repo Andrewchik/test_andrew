@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Canada: Smart Crypto Investing</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="hero-section">
+        <div class="logo">
+            <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo">
+        </div>
+        <div class="about-section">
+            <h1>Bitcoin Canada: Smart Crypto Investing for Everyone</h1>
+            <div class="description">
+                <p>Bitcoin Canada helps regular Canadians start investing in crypto with automated AI strategies.</p>
+                <p>No need to trade or guess. The system handles everything for you. It automatically distributes funds
+                    across top crypto assets using real-time data.</p>
+                <p>Take a quick quiz to see if you qualify for early access.</p>
+            </div>
+        </div>
+        <button class="quiz-start-btn">Start the Quiz</button>
+    </header>
+
+    <main class="quiz-container hidden" id="quiz-container">
+
+        <div id="q1" class="quiz-question hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+            </div>
+            <div class="question-content">
+                <h2>Did you know over 1 million people made over $100,000 from crypto in 2024 alone?</h2>
+                <div class="question-content_item">
+                    <div class="options-group">
+                        <button class="option-btn" data-next-question="q2">I had no idea — that's wild</button>
+                        <button class="option-btn" data-next-question="q2">Yeah, and I wish I was one of them</button>
+                        <button class="option-btn" data-next-question="q2">I've seen the headlines — looks real</button>
+                        <button class="option-btn" data-next-question="q2">I've been thinking about getting in
+                            myself</button>
+                    </div>
+                    <img src="./images/SVG/q1.svg" alt="1 million crypto users" class="question-image">
+                </div>
+            </div>
+        </div>
+
+        <div id="q2" class="quiz-question hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+            </div>
+            <div class="question-content">
+                <h2>What is your main goal to start building real passive income?</h2>
+                <div class="question-content_item">
+                    <div class="options-group">
+                        <button class="option-btn" data-next-question="q3">Financial freedom</button>
+                        <button class="option-btn" data-next-question="q3">Buy a new house</button>
+                        <button class="option-btn" data-next-question="q3">Travel the world</button>
+                        <button class="option-btn" data-next-question="q3">Leave a legacy for my family</button>
+                    </div>
+                    <img src="./images/SVG/q2.svg" alt="Passive income goals" class="question-image">
+                </div>
+            </div>
+        </div>
+
+        <div id="q3" class="quiz-question hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+            </div>
+            <div class="question-content">
+                <h2>How much of your day can you realistically give to managing investments?</h2>
+                <div class="question-content_item">
+                    <div class="options-group">
+                        <button class="option-btn" data-next-question="q4">Honestly, zero</button>
+                        <button class="option-btn" data-next-question="q4">Maybe 10–15 minutes a week</button>
+                        <button class="option-btn" data-next-question="q4">A little bit here and there</button>
+                        <button class="option-btn" data-next-question="q4">I’d rather let something smarter handle
+                            it</button>
+                    </div>
+                    <img src="./images/SVG/q3.svg" alt="Passive income goals" class="question-image">
+                </div>
+            </div>
+        </div>
+
+        <div id="q4" class="quiz-question hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+            </div>
+            <div class="question-content">
+                <h2>Imagine you had a little extra income each month. What would it go to?</h2>
+                <div class="question-content_item">
+                    <div class="options-group">
+                        <button class="option-btn" data-next-question="q5">Pay off credit cards</button>
+                        <button class="option-btn" data-next-question="q5">Help my family</button>
+                        <button class="option-btn" data-next-question="q5">Travel a bit more</button>
+                        <button class="option-btn" data-next-question="q5">Build up savings for later</button>
+                    </div>
+                    <img src="./images/SVG/q4.svg" alt="Passive income goals" class="question-image">
+                </div>
+            </div>
+        </div>
+
+        <div id="q5" class="quiz-question hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logo.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+            </div>
+            <div class="question-content">
+                <h2>Would you be open to starting with a small investment if the setup was easy and support was there?
+                </h2>
+                <div class="question-content_item">
+                    <div class="options-group">
+                        <button class="option-btn" data-next-question="quiz-form">Yes, that sounds like a smart
+                            start</button>
+                        <button class="option-btn" data-next-question="quiz-form">I’d be interested in trying
+                            it</button>
+                        <button class="option-btn" data-next-question="quiz-form">I’ve been meaning to do something like
+                            this</button>
+                        <button class="option-btn" data-next-question="quiz-form">I’d like to give it a shot and see how
+                            it goes</button>
+                    </div>
+                    <img src="./images/SVG/q5.svg" alt="Passive income goals" class="question-image">
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-form" class="quiz-contact hidden">
+            <div class="header-section">
+                <img src="./images/SVG/logoFooter.svg" alt="Bitcoin Canada Logo" class="quiz-logo">
+                <h3>Looks like you’re an excellent fit for this new opportunity!</h3>
+                <h3>
+                    We’re now opening access to Bitcoin Canada, where smart tech helps you invest with ease,
+                    even if it’s your very first time.
+                </h3>
+                <p>
+                    Just leave your details, and our team will give you a quick call to walk you through everything.
+                </p>
+            </div>
+
+            <div class="form-content">
+
+                <form id="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="firstName" id="firstName" placeholder="First name" required>
+                        <span class="error-message" id="firstName-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" name="lastName" id="lastName" placeholder="Last name" required>
+                        <span class="error-message" id="lastName-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" name="email" id="email" placeholder="Email address" required>
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" name="phone" id="phone" placeholder="Phone number" required>
+                        <span class="error-message" id="phone-error"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Get My Free Account</button>
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="./javascript/main.js"></script>
+</body>
+
+</html>

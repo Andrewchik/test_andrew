@@ -1,0 +1,528 @@
+@font-face {
+    font-family: 'Gothic A1';
+    /* Назвіть шрифт так, як вам зручно */
+    src: url('./fonts/GothicA1-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gothic A1';
+    src: url('./fonts/GothicA1-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #e0e0e0;
+    text-decoration: none;
+    list-style: none;
+    transition: all 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    font-family: 'Gothic A1', sans-serif;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 0 5%;
+    background:
+        radial-gradient(circle at center, rgba(40, 40, 40, 0.8) 0%, rgba(26, 26, 26, 0.8) 100%),
+        url('../images/background.png') no-repeat center center;
+    background-size: cover;
+    background-size: cover;
+}
+
+.logo {
+    display: flex;
+    width: 100%;
+}
+
+.logo img {
+    width: 275px;
+}
+
+h1 {
+    line-height: 100%;
+    font-size: 64px;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.hero-section .about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-section .description {
+    max-width: 775px;
+    padding: 0 20px;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-section p {
+    line-height: 100%;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.quiz-start-btn {
+    /* Розміри та відступи */
+    padding: 14px 61px;
+    /* Згідно з макетом, padding top/bottom 14px, left/right 61px */
+    width: 440px;
+    /* Згідно з макетом */
+    height: 90px;
+    /* Згідно з макетом */
+    margin-top: 30px;
+
+    /* Кольори та фон */
+    background: linear-gradient(180deg, #FFD769 0%, #A08400 100%);
+    /*
+        З макету Figma:
+        - Початок градієнта: #FFD769
+        - Кінець градієнта: #A08400
+    */
+    border: none;
+    border-radius: 20px;
+    /* Згідно з макетом, Radius 20px */
+    font-weight: bold;
+    font-size: 1.2em;
+    /* Цей розмір підходить для тексту на кнопці */
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    transition: transform 0.3s ease;
+    font-size: 48px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.quiz-start-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Контейнер для всіх питань вікторини */
+.quiz-container {
+    max-width: 1215px;
+    margin: 40px auto;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.quiz-question {
+    display: none;
+    /* завжди приховані */
+}
+
+.quiz-question.active {
+    display: block;
+    /* показуємо тільки активне */
+}
+
+/* Кожен окремий блок питання */
+.quiz-question {
+    background-color: #0F0F0F;
+    border-radius: 10px;
+    padding: 30px;
+    border: 1px solid #9C7200;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    display: none;
+    /* За замовчуванням прихований */
+}
+
+.quiz-contact {
+    background-color: #0F0F0F;
+    border-radius: 10px;
+    border: 1px solid #9C7200;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    display: none;
+    /* За замовчуванням прихований */
+}
+
+/* Заголовок питання */
+.quiz-question h2 {
+    font-size: 40px;
+    color: #FFFFFF;
+    margin: 20px 0;
+}
+
+.question-content_item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Контейнер для варіантів відповідей */
+.options-group {
+    width: 650px;
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 20px;
+}
+
+/* Стилі для кожної кнопки-відповіді */
+.options-group .option-btn {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin: 8px 0;
+    background-color: #2C2C2C;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Ефект при наведенні курсору */
+.options-group .option-btn:hover {
+    background-color: #4a4a4a;
+    border-color: #ffd700;
+}
+
+/* Стилі для круглих індикаторів перед текстом */
+.option-btn::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #666;
+    border-radius: 50%;
+    margin-right: 15px;
+    transition: border-color 0.3s ease;
+}
+
+/* Стилі для обраної кнопки */
+.option-btn.selected {
+    background-color: #4a4a4a;
+    border-color: #ffd700;
+}
+
+/* Стилі для індикатора обраної кнопки */
+.option-btn.selected::before {
+    background-color: #ffd700;
+    border-color: #ffd700;
+}
+
+/* Стилі для зображення у вікторині */
+.quiz-image {
+    width: 200px;
+    /* Або інший розмір, згідно з макетом */
+    height: auto;
+    display: block;
+    margin-top: 20px;
+}
+
+/* Стилі для точок-індикаторів прогресу (внизу) */
+.progress-dots {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #555;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+
+.dot.active {
+    background-color: #ffd700;
+}
+
+/* Контейнер */
+#quiz-form {
+    display: flex;
+    max-width: 1215px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Ліва частина з текстом */
+#quiz-form .header-section {
+    flex: 1;
+    background: linear-gradient(135deg, #8a6110 0%, #d4af37 100%);
+    color: #fff;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+#quiz-form .quiz-logo {
+    width: 186px;
+}
+
+#quiz-form .header-section h2 {
+    font-size: 1.4rem;
+    margin: 0;
+
+}
+
+#quiz-form .header-section h3 {
+    font-size: 36px;
+}
+
+#quiz-form .header-section p {
+    font-size: 32px;
+    font-weight: 300;
+
+}
+
+/* Права частина (форма) */
+#quiz-form .form-content {
+    flex: 1;
+    background: #B4A478;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+#quiz-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#quiz-form input {
+    padding: 12px 14px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    background: #D0C9B6;
+    color: #000;
+}
+
+#quiz-form input::placeholder {
+    color: #555;
+}
+
+/* Кнопка */
+#quiz-form .submit-btn {
+    padding: 14px;
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 36px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+#quiz-form .submit-btn:hover {
+    opacity: 0.85;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group input{
+        width: 100%;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+  display: none;
+}
+
+input.error {
+  border: 2px solid red;
+}
+
+
+
+@media screen and (max-width: 768px) {
+    .logo {
+        width: 67px;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+
+    .hero-section p {
+        font-size: 20px;
+    }
+
+
+    .quiz-start-btn {
+        font-size: 24px;
+        height: 58px;
+        margin-top: 30p
+    }
+}
+
+@media (max-width: 768px) {
+    .quiz-container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .quiz-question,
+    .quiz-contact {
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #9C7200;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        background-color: #0F0F0F;
+    }
+
+    /* Заголовок */
+    .quiz-question h2 {
+        font-size: 20px;
+        line-height: 1.4;
+        text-align: center;
+        margin: 15px 0 25px;
+    }
+
+    /* Контейнер у колонку */
+    .question-content_item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Зображення тепер посередині */
+    .question-image {
+        order: 1;               /* показати першим у середині */
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    /* Кнопки під картинкою */
+    .options-group {
+        order: 2;
+        width: 100%;
+    }
+
+    .options-group .option-btn {
+        font-size: 16px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        justify-content: flex-start;
+    }
+
+    .option-btn::before {
+        width: 10px;
+        height: 10px;
+        margin-right: 10px;
+    }
+}
+
+/* Мобільні стилі */
+@media (max-width: 768px) {
+    /* Зміни для контейнера форми */
+    #quiz-form {
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: linear-gradient(135deg, #4E3A00 0%, #DEBF6C 100%);
+    }
+
+    /* Стилі для верхньої частини з текстом */
+    #quiz-form .header-section {
+        width: 100%;
+        padding: 30px 20px;
+        text-align: center;
+        /* Прибираємо flexbox, оскільки елементи вже у колонку */
+        display: block; 
+        background: none;
+    }
+
+    #quiz-form .quiz-logo {
+        width: 60px;
+        margin: 0 auto 20px; /* Центруємо логотип */
+        display: block;
+    }
+
+    #quiz-form .header-section h3 {
+        font-size: 24px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    #quiz-form .header-section p {
+        font-size: 16px;
+        line-height: 1.5;
+        font-weight: 400;
+        margin-top: 15px;
+    }
+
+    /* Стилі для форми */
+    #quiz-form .form-content {
+        width: 100%;
+        padding: 30px 20px;
+        /* Прибираємо flexbox */
+        display: block;
+        background: none;
+    }
+
+    #quiz-form .form-content h2 {
+        display: none; /* Приховуємо заголовок "Tell us a little about yourself..." */
+    }
+    
+    #quiz-form input {
+        padding: 14px 16px;
+        border-radius: 20px;
+        font-size: 1rem;
+    }
+
+    #quiz-form .submit-btn {
+        font-size: 24px;
+        margin-top: 30px;
+        padding: 16px;
+        border-radius: 20px;
+    }
+}
